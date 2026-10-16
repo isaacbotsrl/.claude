@@ -50,11 +50,11 @@ not WSL Claude Code, so the **manual** path was used and wired to WSL:
 
 | Piece | Where |
 |-------|-------|
-| MCP server v0.13.1 | `C:\Users\potlo\.matlab\agentic-toolkits\bin\matlab-mcp-server.exe` (+ `--setup-matlab` run once against R2026a) |
-| Simulink Agentic Toolkit `SATK-2026.09.c` | `C:\Users\potlo\.matlab\agentic-toolkits\simulink` (git clone, pinned tag) |
+| MCP server v0.13.1 | `%USERPROFILE%\.matlab\agentic-toolkits\bin\matlab-mcp-server.exe` (+ `--setup-matlab` run once against R2026a) |
+| Simulink Agentic Toolkit `SATK-2026.09.c` | `%USERPROFILE%\.matlab\agentic-toolkits\simulink` (git clone, pinned tag) |
 | MCP registration | `ardennes/.mcp.json` (project scope; a real file since 2026-09-27, when `rover_mbse/` was removed, and its `--initial-working-folder` is `src/rover_ros/rover_platform_mbse`) — Windows exe via WSL interop, `--matlab-session-mode=auto`, `--extension-file=…\simulink\tools\tools.json`, `--disable-telemetry=true`, logs in `…\agentic-toolkits\logs`, `--matlab-root=C:\Program Files\MATLAB\R2026a` (R2024b is also installed). Enabled in `.claude/settings.local.json` → `enabledMcpjsonServers`. Re-added 2026-10-06 after `.mcp.json` was overwritten with only `ros-mcp`: edit that file, never regenerate it |
 | Toolkit skills | Claude plugins from marketplace `matlab/simulink-agentic-toolkit#SATK-2026.09.c`, project scope (`.claude/settings.json` → `enabledPlugins`): model-based-design-core, model-based-system-engineering, verification-validation-and-test, simulink-simulation, physical-modeling, control-systems, simulink-environment-fundamentals |
-| MATLAB init | `C:\Users\potlo\Documents\MATLAB\startup.m` → `satk_initialize` (skipped for `-batch`) |
+| MATLAB init | `%USERPROFILE%\Documents\MATLAB\startup.m` → `satk_initialize` (skipped for `-batch`) |
 
 Tools exposed (14): `check_matlab_code`, `detect_matlab_toolboxes`,
 `evaluate_matlab_code`, `run_matlab_file`, `run_matlab_test_file` +
