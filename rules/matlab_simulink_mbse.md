@@ -56,6 +56,15 @@ not WSL Claude Code, so the **manual** path was used and wired to WSL:
 | Toolkit skills | Claude plugins from marketplace `matlab/simulink-agentic-toolkit#SATK-2026.09.c`, project scope (`.claude/settings.json` → `enabledPlugins`): model-based-design-core, model-based-system-engineering, verification-validation-and-test, simulink-simulation, physical-modeling, control-systems, simulink-environment-fundamentals |
 | MATLAB init | `%USERPROFILE%\Documents\MATLAB\startup.m` → `satk_initialize` (skipped for `-batch`) |
 
+**Reinstalled 2026-10-16.** On 2026-10-15 the Windows side was wiped. `bin\` and
+`logs\` were left empty, and the `simulink\` clone and `startup.m` were gone. R2024b
+is no longer installed. The same pinned versions were restored (exe from the v0.13.1
+GitHub release, `--setup-matlab`, clone of `SATK-2026.09.c`, `startup.m`). `matlab`
+was moved from `disabledMcpjsonServers` back to `enabledMcpjsonServers`. The
+`--initial-working-folder` is now the `ardennes/` root, because
+`src/rover_ros/rover_platform_mbse` no longer exists. If `claude mcp list` drops
+`matlab`, check that `bin\matlab-mcp-server.exe` exists before touching config.
+
 Tools exposed (14): `check_matlab_code`, `detect_matlab_toolboxes`,
 `evaluate_matlab_code`, `run_matlab_file`, `run_matlab_test_file` +
 `model_overview`, `model_read`, `model_edit`, `model_check`,
